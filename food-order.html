@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Food - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getItem() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("item") || "Food Item";
+    }
+
+    window.onload = () => {
+      document.getElementById("itemName").innerText = getItem();
+      document.getElementById("itemInput").value = getItem();
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="food.html">Food</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Order: <span id="itemName"></span></h2>
+  <p>Select your quantity and pickup time below.</p>
+</section>
+
+<section class="booking-form">
+
+  <form action="food-confirmation.html" method="GET">
+
+    <input type="hidden" id="itemInput" name="item">
+
+    <label>Quantity:</label>
+    <input type="number" name="qty" min="1" value="1" required>
+
+    <label>Pickup Time:</label>
+    <input type="time" name="time" required>
+
+    <button type="submit" class="btn">Confirm Order</button>
+
+  </form>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

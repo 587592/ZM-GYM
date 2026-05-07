@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Class Confirmed - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getValue(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || "";
+    }
+
+    window.onload = () => {
+      document.getElementById("class").innerText = getValue("class");
+      document.getElementById("date").innerText = getValue("date");
+      document.getElementById("time").innerText = getValue("time");
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="Lessons.html">Lessons</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Your Class is Booked</h2>
+  <p>Thank you for reserving your spot.</p>
+</section>
+
+<section class="confirmation-box">
+
+  <h3>Booking Details</h3>
+
+  <p><strong>Class:</strong> <span id="class"></span></p>
+  <p><strong>Date:</strong> <span id="date"></span></p>
+  <p><strong>Time:</strong> <span id="time"></span></p>
+
+  <p class="success-message">
+    Your class has been successfully booked.  
+    We look forward to training with you at ZM Gym.
+  </p>
+
+  <a href="Lessons.html" class="btn">Back to Lessons</a>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

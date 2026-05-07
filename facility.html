@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Facility Details - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getFacility() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("name") || "Facility";
+    }
+
+    window.onload = () => {
+      const name = getFacility();
+      document.getElementById("facilityName").innerText = name;
+
+      const descriptions = {
+        "Weight Room": "Our weight room includes dumbbells, barbells, racks, benches, and machines for all strength levels.",
+        "Cardio Zone": "Featuring treadmills, bikes, rowers, stair machines, and more for endurance training.",
+        "Studio Room": "A versatile space for yoga, HIIT, dance, stretching, and group classes.",
+        "Boxing Area": "Punch bags, gloves, pads, and a dedicated combat training zone.",
+        "Sauna & Recovery": "Premium sauna facilities designed for muscle recovery and relaxation.",
+        "Outdoor Training Zone": "Open-air rigs, sleds, and functional fitness equipment for outdoor workouts."
+      };
+
+      document.getElementById("facilityDesc").innerText =
+        descriptions[name] || "Explore this facility at ZM Gym.";
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="facilities.html">Facilities</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title" id="facilityName"></h2>
+  <p id="facilityDesc"></p>
+</section>
+
+<section class="confirmation-box">
+  <p class="success-message">Explore this facility and see how it can support your fitness goals.</p>
+  <a href="facilities.html" class="btn">Back to Facilities</a>
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

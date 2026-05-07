@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Confirmed - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getValue(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || "";
+    }
+
+    window.onload = () => {
+      document.getElementById("item").innerText = getValue("item");
+      document.getElementById("qty").innerText = getValue("qty");
+      document.getElementById("time").innerText = getValue("time");
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="food.html">Food</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Your Order is Confirmed</h2>
+  <p>Thank you for choosing our healthy food options.</p>
+</section>
+
+<section class="confirmation-box">
+
+  <h3>Order Details</h3>
+
+  <p><strong>Item:</strong> <span id="item"></span></p>
+  <p><strong>Quantity:</strong> <span id="qty"></span></p>
+  <p><strong>Pickup Time:</strong> <span id="time"></span></p>
+
+  <p class="success-message">
+    Your food order has been successfully placed.  
+    It will be ready for pickup at the selected time.
+  </p>
+
+  <a href="food.html" class="btn">Back to Food Menu</a>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book a Session - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    function getCoach() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("coach") || "Coach";
+    }
+
+    window.onload = () => {
+      document.getElementById("coachName").innerText = getCoach();
+      document.getElementById("coachInput").value = getCoach();
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="Staff.html">Staff</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Book a Session with <span id="coachName"></span></h2>
+  <p>Select your date, time, and session type below.</p>
+</section>
+
+<section class="booking-form">
+
+  <form action="session-confirmation.html" method="GET">
+
+    <input type="hidden" id="coachInput" name="coach">
+
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <label>Time:</label>
+    <input type="time" name="time" required>
+
+    <label>Session Type:</label>
+    <select name="type" required>
+      <option value="1-on-1 Training">1-on-1 Training</option>
+      <option value="Strength Session">Strength Session</option>
+      <option value="Yoga Session">Yoga Session</option>
+      <option value="Boxing Session">Boxing Session</option>
+    </select>
+
+    <button type="submit" class="btn">Confirm Booking</button>
+
+  </form>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Book a Class - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getClassName() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("class") || "Class";
+    }
+
+    window.onload = () => {
+      document.getElementById("className").innerText = getClassName();
+      document.getElementById("classInput").value = getClassName();
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="Lessons.html">Lessons</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Book a <span id="className"></span> Class</h2>
+  <p>Select your date and time below.</p>
+</section>
+
+<section class="booking-form">
+
+  <form action="class-confirmation.html" method="GET">
+
+    <input type="hidden" id="classInput" name="class">
+
+    <label>Date:</label>
+    <input type="date" name="date" required>
+
+    <label>Time:</label>
+    <input type="time" name="time" required>
+
+    <button type="submit" class="btn">Confirm Booking</button>
+
+  </form>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>

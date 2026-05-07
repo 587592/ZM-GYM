@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <nav>
+        <div class="nav-logo">ZM GYM</div>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a href="About.html">About</a>
+          <a href="Memberships.html">Memberships</a>
+          <a href="facilities.html">Facilities</a>
+          <a href="food.html">Food</a>
+          <a href="Lessons.html">Lessons</a>
+          <a href="Staff.html">Staff</a>
+          <a href="Contact.html">Contact</a>
+        </div>
+        <div class="nav-toggle">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+      
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Confirm Your Membership</h2>
+  <p>Review your plan and continue to payment.</p>
+</section>
+
+<section class="payment-section">
+
+  <h3 style="text-align:center; color:#ff2b2b;">Payment Details</h3>
+
+  <form action="membership-confirmation.html" method="GET" class="payment-form">
+
+    <label>Cardholder Name</label>
+    <input type="text" name="name" required>
+
+    <label>Card Number</label>
+    <input type="text" name="card" maxlength="16" required>
+
+    <label>Expiry Date</label>
+    <input type="text" name="expiry" placeholder="MM/YY" required>
+
+    <label>CVV</label>
+    <input type="text" name="cvv" maxlength="3" required>
+
+    <button type="submit" class="btn">Confirm Payment</button>
+
+  </form>
+
+</section>
+
+<section class="checkout-box">
+  <h3>Your Selected Plan</h3>
+
+  <p id="plan-name"></p>
+  <p id="plan-price"></p>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+
+    const plan = params.get("plan") || "Basic";
+    const price = params.get("price") || "19.99";
+
+    document.getElementById("plan-name").textContent = "Plan: " + plan + " Membership";
+    document.getElementById("plan-price").textContent = "Price: £" + price + " / month";
+  </script>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>
+
+
+
+

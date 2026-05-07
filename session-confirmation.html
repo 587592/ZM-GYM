@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Session Confirmed - ZM Gym</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    function getValue(name) {
+      const params = new URLSearchParams(window.location.search);
+      return params.get(name) || "";
+    }
+
+    window.onload = () => {
+      document.getElementById("coach").innerText = getValue("coach");
+      document.getElementById("date").innerText = getValue("date");
+      document.getElementById("time").innerText = getValue("time");
+      document.getElementById("type").innerText = getValue("type");
+    };
+  </script>
+</head>
+<body>
+
+<header>
+  <nav>
+    <div class="nav-logo">ZM GYM</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="Staff.html">Staff</a>
+    </div>
+  </nav>
+</header>
+
+<section class="intro">
+  <h2 class="section-title">Your Session is Booked</h2>
+  <p>Thank you for scheduling your training session.</p>
+</section>
+
+<section class="confirmation-box">
+
+  <h3>Booking Details</h3>
+
+  <p><strong>Coach:</strong> <span id="coach"></span></p>
+  <p><strong>Date:</strong> <span id="date"></span></p>
+  <p><strong>Time:</strong> <span id="time"></span></p>
+  <p><strong>Session Type:</strong> <span id="type"></span></p>
+
+  <p class="success-message">Your session has been successfully booked.  
+  We look forward to seeing you at ZM Gym.</p>
+
+  <a href="Staff.html" class="btn">Back to Staff</a>
+
+</section>
+
+<footer>
+  <p>© 2024 ZM Gym — Train Hard. Live Strong.</p>
+</footer>
+
+</body>
+</html>
